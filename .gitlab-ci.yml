@@ -1,0 +1,25 @@
+# Runs every check on GitLab for each merge request and each push to the main branch.
+# Using GitHub instead? Delete this file. Using GitLab? Delete the .github/ folder.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# The image decides which language is available. It must also contain `make`.
+# The full images do: node:24, python:3.13, golang:1.25. The -slim and -alpine ones do not.
+check:
+  image: buildpack-deps:stable
+  script:
+    - make setup gen lint test build
+
+# Services in different languages? Replace the job above with one job per service:
+#
+# api:
+#   image: python:3.13
+#   script:
+#     - make setup gen lint test build SVC=api
+#
+# ui:
+#   image: node:24
+#   script:
+#     - make setup gen lint test build SVC=ui

@@ -1,0 +1,15 @@
+# Local stack, started by `make up`. Each service here needs a Dockerfile in its folder.
+services:
+  api:
+    build: ../services/api
+    env_file: ../.env
+    ports: ["${API_PORT:-8080}:8080"]
+  ui:
+    build: ../services/ui
+    env_file: ../.env
+    ports: ["${UI_PORT:-3000}:3000"]
+    depends_on: [api]
+  worker:
+    build: ../services/worker
+    env_file: ../.env
+    depends_on: [api]

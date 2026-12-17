@@ -1,0 +1,16 @@
+# Runs every check on GitHub for each pull request and each push to main.
+# Using GitLab instead? Delete the .github/ folder. Using GitHub? Delete .gitlab-ci.yml.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Add language versions here if needed, e.g. actions/setup-node, setup-go, setup-python
+      - run: make setup gen lint test build

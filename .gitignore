@@ -1,0 +1,12 @@
+.env
+dist/
+build/
+bin/
+target/
+node_modules/
+__pycache__/
+.venv/
+generated/
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md
